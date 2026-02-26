@@ -1,0 +1,30 @@
+{
+  "EULA": "",
+  "application": "26.0.0.0",
+  "brief": "",
+  "dependencies": [],
+  "description": "",
+  "help": "",
+  "id": "39c797c5-cd6f-4712-94ea-05114fc3224f",
+  "idRanges": [
+    {
+      "from": 91200,
+      "to": 91300
+    }
+  ],
+  "logo": "",
+  "name": "BCTetris",
+  "platform": "26.0.0.0",
+  "privacyStatement": "",
+  "publisher": "HN",
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "14.0",
+  "screenshots": [],
+  "target": "Cloud",
+  "url": "",
+  "version": "1.0.0.0"
+}
