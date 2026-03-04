@@ -1,0 +1,127 @@
+#doom-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0a0a0a;
+    padding: 12px 16px;
+    font-family: 'Segoe UI', Consolas, monospace;
+    color: #cccccc;
+    border-radius: 6px;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#doom-container:focus {
+    box-shadow: 0 0 0 2px rgba(255, 60, 60, 0.4);
+}
+
+#doom-header {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #ff3333;
+    text-shadow: 0 0 14px rgba(255, 50, 50, 0.6);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+#doom-game-wrap {
+    position: relative;
+    border: 2px solid #442222;
+    border-radius: 3px;
+    box-shadow: 0 0 30px rgba(255, 50, 50, 0.1);
+    line-height: 0;
+}
+
+#doom-canvas {
+    display: block;
+    cursor: crosshair;
+}
+
+#doom-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+    border-top: 1px solid #333;
+    padding: 8px 14px;
+    font-size: 13px;
+    line-height: 1;
+}
+
+#doom-hud-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.doom-hud-label {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#doom-hp-bar {
+    width: 120px;
+    height: 14px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#doom-hp-fill {
+    width: 100%;
+    height: 100%;
+    background: #00cc44;
+    transition: width 0.15s, background 0.15s;
+}
+
+#doom-hp-text {
+    color: #00cc44;
+    font-weight: bold;
+    min-width: 28px;
+    text-align: right;
+}
+
+#doom-hud-center {
+    display: flex;
+    gap: 20px;
+    color: #ccaa00;
+    font-weight: bold;
+}
+
+#doom-hud-right {
+    color: #666;
+    font-size: 11px;
+}
+
+#doom-message {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    color: #ff4444;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    white-space: pre-line;
+    line-height: 1.7;
+    padding: 20px;
+    z-index: 10;
+}
+
+#doom-controls {
+    display: flex;
+    gap: 18px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #555;
+}
