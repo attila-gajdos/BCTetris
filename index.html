@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Lépésfény</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+  <canvas id="floor"></canvas>
+
+  <!-- Camera preview; moved between the calibration screen and the in-game corner. -->
+  <div id="camWrap" class="cam">
+    <video id="cam" playsinline muted></video>
+    <canvas id="camOverlay"></canvas>
+  </div>
+
+  <main id="screen-home" class="screen active">
+    <header class="hero">
+      <h1>Lépés<span>fény</span></h1>
+      <p>Lépj a fényre a zene ütemére!</p>
+    </header>
+    <button id="btnPlay" class="btn primary big">▶ Játék</button>
+    <div class="cards">
+      <button id="btnCalib" class="card">
+        <strong>Kamera kalibrálása</strong>
+        <small id="calibStatus">Nincs kalibrálva</small>
+      </button>
+      <button id="btnLed" class="card">
+        <strong>LED-ek csatlakoztatása</strong>
+        <small id="ledStatus">Nincs csatlakoztatva</small>
+      </button>
+      <button id="btnDisplay" class="card">
+        <strong>Kivetítő ablak</strong>
+        <small>Második képernyőre / projektorra</small>
+      </button>
+      <button id="btnSettings" class="card">
+        <strong>Beállítások</strong>
+        <small>Kamera, késleltetés, szövegirány</small>
+      </button>
+    </div>
+    <button id="btnFullscreen" class="btn ghost">Teljes képernyő</button>
+    <details class="help">
+      <summary>Hogyan működik?</summary>
+      <ol>
+        <li>Állítsd a telefont állványra úgy, hogy a kamera lássa a táncterületet és téged is.</li>
+        <li>A padlón egy 3×3-as mezőrács a pálya: kivetítheted projektorral, kirakhatod LED-ekkel,
+          vagy egyszerűen felragaszthatod szalaggal.</li>
+        <li>A <em>Kamera kalibrálása</em> lépésben megmutatod a képen a pálya négy sarkát.</li>
+        <li>Játék közben a kigyulladó mezőre kell lépned, amikor a növekvő négyzet kitölti (LED-nél: amikor a
+          legfényesebb) – pont az ütemre.</li>
+      </ol>
+      <p>Kamera nélkül is kipróbálható: érintsd a mezőket, vagy használd a billentyűzetet
+        (Q W E / A S D / Z X C, illetve a nyilakat).</p>
+    </details>
+  </main>
+
+  <main id="screen-calib" class="screen">
+    <header class="bar">
+      <button class="btn ghost" data-nav="home">← Vissza</button>
+      <h2>Kalibrálás</h2>
+    </header>
+    <p id="calibText" class="lead"></p>
+    <div id="calibSlot" class="cam-slot"></div>
+    <p id="calibNote" class="note"></p>
+    <div class="row">
+      <button id="btnCalibShoot" class="btn primary">Sarokjelölők fotózása</button>
+      <button id="btnCalibUndo" class="btn">Visszavonás</button>
+      <button id="btnCalibSave" class="btn primary">Mentés</button>
+      <button id="btnCalibRedo" class="btn">Új kalibráció</button>
+    </div>
+  </main>
+
+  <main id="screen-select" class="screen">
+    <header class="bar">
+      <button class="btn ghost" data-nav="home">← Vissza</button>
+      <h2>Válassz zenét</h2>
+    </header>
+    <div id="trackList" class="tracks"></div>
+    <label class="card file">
+      <strong>Saját zene…</strong>
+      <small id="fileStatus">MP3 vagy más hangfájl a készülékről</small>
+      <input id="fileInput" type="file" accept="audio/*" hidden>
+    </label>
+    <div id="fileTempo" class="row tempo" hidden>
+      <label>Tempó (BPM) <input id="fileBpm" type="number" min="50" max="220" step="0.01" inputmode="decimal"></label>
+      <label>Első ütem (mp) <input id="fileOffset" type="number" min="0" max="10" step="0.01" inputmode="decimal"></label>
+    </div>
+    <h3>Nehézség</h3>
+    <div id="difficulty" class="segmented"></div>
+    <p id="inputInfo" class="note"></p>
+    <button id="btnStart" class="btn primary big">Indítás</button>
+  </main>
+
+  <div id="screen-play" class="screen see-through">
+    <div class="hud">
+      <div class="score"><span id="hudScore">0</span><small id="hudCombo"></small></div>
+      <div class="progress"><i id="hudProgress"></i></div>
+      <button id="btnPause" class="btn ghost">Szünet</button>
+    </div>
+    <div id="playSlot" class="cam-slot pip"></div>
+    <div id="pauseMenu" class="overlay" hidden>
+      <h2>Szünet</h2>
+      <button id="btnResume" class="btn primary big">Folytatás</button>
+      <button id="btnQuit" class="btn">Kilépés</button>
+    </div>
+  </div>
+
+  <main id="screen-results" class="screen">
+    <h2 id="resTitle">Eredmény</h2>
+    <div id="resStars" class="stars"></div>
+    <div id="resScore" class="final-score">0</div>
+    <p id="resBest" class="note"></p>
+    <dl class="stats">
+      <div><dt>Tökéletes</dt><dd id="resPerfect">0</dd></div>
+      <div><dt>Jó</dt><dd id="resGood">0</dd></div>
+      <div><dt>Mellé</dt><dd id="resMiss">0</dd></div>
+      <div><dt>Leghosszabb sorozat</dt><dd id="resCombo">0</dd></div>
+    </dl>
+    <button id="btnAgain" class="btn primary big">Még egyszer</button>
+    <button class="btn" data-nav="select">Másik zene</button>
+    <button class="btn ghost" data-nav="home">Főmenü</button>
+  </main>
+
+  <main id="screen-settings" class="screen">
+    <header class="bar">
+      <button class="btn ghost" data-nav="home">← Vissza</button>
+      <h2>Beállítások</h2>
+    </header>
+    <h3>Kamera</h3>
+    <div id="setFacing" class="segmented"></div>
+    <h3>Késleltetés-kompenzáció: <output id="setLatencyOut"></output> ms</h3>
+    <input id="setLatency" type="range" min="0" max="350" step="10">
+    <p class="note">Ha a jó ütemre lépve is rendre „késő” az értékelés, növeld; ha túl korán fogadja el, csökkentsd.
+      A kamera és a felismerés jellemzően 80–200 ms-ot késik.</p>
+    <h3>Padlón megjelenő szöveg iránya</h3>
+    <div id="setRotation" class="segmented"></div>
+    <p class="note">Akkor állítsd, ha a kivetített számok és feliratok a játékos felől nézve fejjel lefelé vagy
+      oldalt állnak.</p>
+    <label class="check"><input id="setShowCamera" type="checkbox"> Kamerakép mutatása játék közben</label>
+  </main>
+
+  <div id="toast" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
